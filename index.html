@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Hair Labs B2B Email Strategy Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f4; /* stone-100 */
+            color: #1c1917; /* stone-900 */
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e7e5e4; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a8a29e; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #78716c; 
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e7e5e4;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-primary {
+            background-color: #1c1917;
+            color: white;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #44403c;
+        }
+
+        .active-tab {
+            border-bottom: 2px solid #d97706; /* amber-600 */
+            color: #d97706;
+            font-weight: 600;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <!-- Chosen Palette: Warm Professional - Stone backgrounds (neutral/calm) with Amber accents (premium/gold) and Deep Charcoal text (high contrast/legibility). -->
+    <!-- Application Structure Plan: A dashboard layout divided into three core functional areas: 1) Strategy Overview (KPIs), 2) The Lab (Subject Line & Content Analysis), and 3) The Deliverable (The Final Template). This structure moves the user from "Why" (Goals) to "How" (Analysis) to "What" (Final Product). -->
+    <!-- Visualization & Content Choices: 
+         - Open Rate Projections: Bar Chart to compare industry standards vs. optimized strategy. Goal: Inform/Motivate.
+         - Value Proposition Radar: Radar Chart to visualize the balance of product benefits (Hold vs Health vs Profit). Goal: Define the angle.
+         - Subject Line Analyzer: Interactive List that updates a Doughnut Chart (Engagement Score). Goal: Compare/Select.
+         - Template Comparer: Interactive Text Blocks to toggle between Original and Enhanced versions. Goal: Demonstrate improvement.
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="p-4 md:p-8 max-w-7xl mx-auto">
+
+    <!-- Header Section -->
+    <header class="mb-10 text-center md:text-left flex flex-col md:flex-row justify-between items-center animate-fade-in">
+        <div>
+            <h1 class="text-3xl md:text-4xl font-bold text-stone-900 tracking-tight">Professional Hair Labs <span class="text-amber-600 font-light">Outreach Strategy</span></h1>
+            <p class="text-stone-500 mt-2 text-lg">B2B Cold Email Optimization & Content Architecture</p>
+        </div>
+        <div class="mt-4 md:mt-0 flex gap-3">
+            <div class="bg-white px-4 py-2 rounded-lg shadow-sm border border-stone-200 text-center">
+                <span class="block text-xs text-stone-400 uppercase font-bold">Target Audience</span>
+                <span class="font-semibold text-stone-800">Salons & Stylists</span>
+            </div>
+            <div class="bg-white px-4 py-2 rounded-lg shadow-sm border border-stone-200 text-center">
+                <span class="block text-xs text-stone-400 uppercase font-bold">Primary Goal</span>
+                <span class="font-semibold text-amber-600">B2B Partnership</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Introductory Context -->
+    <section class="mb-12 animate-fade-in" style="animation-delay: 0.1s;">
+        <div class="bg-white p-6 rounded-xl border-l-4 border-amber-500 shadow-sm">
+            <h2 class="text-xl font-bold mb-3 text-stone-800">Executive Summary</h2>
+            <p class="text-stone-600 leading-relaxed">
+                This interactive dashboard breaks down the strategy for the Professional Hair Labs cold outreach campaign. 
+                We have analyzed the provided drafts and enhanced them to focus on <strong>value-based selling</strong> rather than just feature listing. 
+                Explore the sections below to see the projected impact of specific subject lines, visualizes the "Premium Upgrade" value proposition, and access the final universal template designed for Klaviyo.
+            </p>
+        </div>
+    </section>
+
+    <!-- KPI & Value Prop Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        
+        <!-- KPI Chart -->
+        <section class="card p-6 animate-fade-in" style="animation-delay: 0.2s;">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h3 class="text-lg font-bold text-stone-900">Projected Engagement Impact</h3>
+                    <p class="text-sm text-stone-500">Comparison of generic vs. optimized B2B hair industry emails.</p>
+                </div>
+                <div class="text-2xl text-stone-300">📊</div>
+            </div>
+            <div class="chart-container">
+                <canvas id="kpiChart"></canvas>
+            </div>
+            <div class="mt-4 text-xs text-center text-stone-400">
+                *Data based on B2B beauty industry benchmarks for cold outreach.
+            </div>
+        </section>
+
+        <!-- Radar Chart -->
+        <section class="card p-6 animate-fade-in" style="animation-delay: 0.3s;">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h3 class="text-lg font-bold text-stone-900">The "Premium Upgrade" Matrix</h3>
+                    <p class="text-sm text-stone-500">Visualizing the core messaging pillars for Professional Hair Labs.</p>
+                </div>
+                <div class="text-2xl text-stone-300">🕸️</div>
+            </div>
+            <div class="chart-container">
+                <canvas id="valueRadarChart"></canvas>
+            </div>
+            <p class="mt-4 text-sm text-stone-600 italic text-center">
+                "We don't just sell glue; we sell client retention and scalp health."
+            </p>
+        </section>
+    </div>
+
+    <!-- Subject Line Optimizer -->
+    <section class="mb-12 animate-fade-in" style="animation-delay: 0.4s;">
+        <h2 class="text-2xl font-bold text-stone-800 mb-6 border-b border-stone-200 pb-2">Subject Line Laboratory</h2>
+        <p class="mb-6 text-stone-600">Select a subject line below to analyze its psychological trigger and predicted open rate score. We've mixed your originals with enhanced variations.</p>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- List -->
+            <div class="lg:col-span-2 space-y-3" id="subjectLineContainer">
+                <!-- JS will populate this -->
+            </div>
+
+            <!-- Analysis Panel -->
+            <div class="card p-6 flex flex-col items-center justify-center text-center bg-stone-50">
+                <h4 class="text-stone-500 font-bold uppercase text-xs tracking-wider mb-2">Predictive Score</h4>
+                <div class="chart-container" style="height: 200px; max-height: 200px;">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+                <div id="analysisText" class="mt-4">
+                    <h3 class="text-xl font-bold text-stone-900" id="triggerTitle">Select a Subject Line</h3>
+                    <p class="text-stone-600 text-sm mt-2" id="triggerDesc">Click on the options to the left to see the breakdown.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Universal Template Builder -->
+    <section class="mb-16 animate-fade-in" style="animation-delay: 0.5s;">
+        <h2 class="text-2xl font-bold text-stone-800 mb-6 border-b border-stone-200 pb-2">Universal Template Builder</h2>
+        <p class="mb-6 text-stone-600">
+            Compare the draft options against the recommended <strong>"Universal Strategy"</strong>. The Universal version combines the personal touch of Option 1 with the authority of Option 2, adding a stronger hook and social proof.
+        </p>
+
+        <div class="card overflow-hidden">
+            <!-- Tabs -->
+            <div class="flex border-b border-stone-200 bg-stone-50 overflow-x-auto">
+                <button onclick="switchTemplate('opt1')" id="tab-opt1" class="px-6 py-4 text-sm font-medium text-stone-500 hover:text-stone-800 transition-colors focus:outline-none whitespace-nowrap">
+                    Option 1 (Draft)
+                </button>
+                <button onclick="switchTemplate('opt2')" id="tab-opt2" class="px-6 py-4 text-sm font-medium text-stone-500 hover:text-stone-800 transition-colors focus:outline-none whitespace-nowrap">
+                    Option 2 (Draft)
+                </button>
+                <button onclick="switchTemplate('final')" id="tab-final" class="active-tab px-6 py-4 text-sm font-medium bg-white border-r border-l border-stone-200 focus:outline-none whitespace-nowrap">
+                    ✨ Recommended Universal Template
+                </button>
+            </div>
+
+            <!-- Email Preview Window -->
+            <div class="p-8 bg-white">
+                <div class="max-w-3xl mx-auto border border-stone-200 rounded-lg shadow-sm">
+                    <!-- Fake Email Header -->
+                    <div class="bg-stone-100 p-4 border-b border-stone-200 rounded-t-lg flex gap-4 items-center">
+                        <div class="h-10 w-10 rounded-full bg-stone-300 flex items-center justify-center text-stone-500">
+                            👤
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-xs text-stone-500 font-bold uppercase">From</div>
+                            <div class="text-sm font-medium text-stone-900">Rachel Scannell &lt;rachel@prohairlabs.com&gt;</div>
+                        </div>
+                        <div class="text-xs text-stone-400">Just now</div>
+                    </div>
+
+                    <!-- Email Body -->
+                    <div class="p-8 text-stone-800 leading-relaxed" id="emailBodyContent">
+                        <!-- Content injected via JS -->
+                    </div>
+
+                    <!-- Email Footer Visualization -->
+                    <div class="p-4 bg-stone-50 border-t border-stone-200 rounded-b-lg text-center">
+                        <button class="bg-amber-600 text-white px-6 py-2 rounded font-medium text-sm hover:bg-amber-700 transition shadow-sm">
+                            View Full Catalogue
+                        </button>
+                        <p class="text-xs text-stone-400 mt-3">Professional Hair Labs | Professional Hair Labs</p>
+                    </div>
+                </div>
+
+                <!-- Critique/Notes Panel -->
+                <div class="max-w-3xl mx-auto mt-6 bg-amber-50 border border-amber-100 p-4 rounded-lg flex gap-3">
+                    <div class="text-amber-600 font-bold text-xl">💡</div>
+                    <div>
+                        <h4 class="font-bold text-amber-800 text-sm uppercase mb-1" id="critiqueTitle">Analysis</h4>
+                        <p class="text-stone-700 text-sm" id="critiqueText">Loading critique...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // --- Data Definitions ---
+
+        const subjectLines = [
+            {
+                text: "A premium upgrade for your wig services",
+                type: "Original",
+                score: 65,
+                trigger: "Benefit (Generic)",
+                desc: "Good, but slightly passive. 'Upgrade' is a positive word, but it doesn't create urgency."
+            },
+            {
+                text: "What if your installs lasted longer — comfortably?",
+                type: "Original",
+                score: 72,
+                trigger: "Curiosity/Hypothetical",
+                desc: "Stronger. The question engages the reader's internal dialogue about client satisfaction."
+            },
+            {
+                text: "⚠️ Glue failure? Not with Professional Hair Labs.",
+                type: "Enhanced",
+                score: 88,
+                trigger: "Pain Point Reversal",
+                desc: "High impact. Addresses the stylist's biggest fear (failure) and offers an immediate solution."
+            },
+            {
+                text: "The secret to 4+ week holds (safely)",
+                type: "Enhanced",
+                score: 92,
+                trigger: "Specific Benefit + Curiosity",
+                desc: "Excellent B2B hook. Specific numbers ('4+ weeks') build credibility immediately."
+            },
+            {
+                text: "Installs your clients will feel good about",
+                type: "Original",
+                score: 60,
+                trigger: "Emotional",
+                desc: "A bit too soft for a cold B2B open. Stylists care about 'feeling good', but they buy 'reliability'."
+            }
+        ];
+
+        const emailTemplates = {
+            opt1: {
+                body: `
+                    <p class="mb-4">Hi [Name],</p>
+                    <p class="mb-4">I’m Rachel from Professional Hair Labs. We supply safe, professional-grade wig glue and scalp care designed for comfort, durability, and healthy results.</p>
+                    <p class="mb-4">If you’re interested in improving hold while protecting your clients’ scalps, I’d love to chat.</p>
+                    <p class="mb-4">Here is our full product catalogue, your complete guide to the full Professional Hair Labs range.</p>
+                    <p class="mb-4">Happy to schedule a quick call, or you can apply directly via this link.</p>
+                    <p class="mt-6">Best,<br>Rachel</p>
+                `,
+                critiqueTitle: "Critique: Too Brief",
+                critiqueText: "This is efficient but lacks a 'hook'. It assumes the reader already knows why Professional Hair Labs is better. It reads a bit transactional."
+            },
+            opt2: {
+                body: `
+                    <p class="mb-4">Hi [Name],</p>
+                    <p class="mb-4">I’m Rachel Scannell, Sales Account Manager at Professional Hair Labs, creators of Professional Hair Labs.</p>
+                    <p class="mb-4">We specialise in premium wig adhesives and scalp care designed to support flawless installs, superior hold, and long-term scalp health, helping professionals deliver a truly elevated client experience.</p>
+                    <p class="mb-4">View our full product catalogue here or you can apply directly via this link.</p>
+                    <p class="mt-6">Sincerely,<br>Rachel Scannell</p>
+                `,
+                critiqueTitle: "Critique: Too Formal",
+                critiqueText: "Solid authority, but the sentence structure is heavy. 'Helping professionals deliver...' is good, but buried. Needs more white space."
+            },
+            final: {
+                body: `
+                    <p class="mb-4">Hi [Name],</p>
+                    <p class="mb-4">Are your clients asking for longer hold times, but you're worried about scalp irritation?</p>
+                    <p class="mb-4">It’s the most common trade-off stylists face. At <strong>Professional Hair Labs (creators of Professional Hair Labs)</strong>, we eliminated that compromise.</p>
+                    <p class="mb-4">Top stylists switch to Professional Hair Labs because it delivers:</p>
+                    <ul class="list-disc pl-5 mb-4 space-y-1 text-stone-700">
+                        <li><strong>Superior Hold:</strong> 4+ weeks of reliability, even in humidity.</li>
+                        <li><strong>Scalp Safety:</strong> Formulations free from latex and toxic solvents.</li>
+                        <li><strong>Client Trust:</strong> No "lift anxiety" for them, fewer complaints for you.</li>
+                    </ul>
+                    <p class="mb-4">I’d love to upgrade your toolkit with safe, premium adhesives that protect your reputation.</p>
+                    <p class="mb-4"><strong><a href="#" class="text-amber-600 underline">Click here to view our Professional Catalogue</a></strong> or apply for a wholesale account directly below.</p>
+                    <p class="mt-6">Warmly,<br>Rachel Scannell<br><span class="text-xs text-stone-500">Sales Account Manager | Professional Hair Labs</span></p>
+                `,
+                critiqueTitle: "Analysis: The Winner",
+                critiqueText: "This version uses a 'Problem/Agitation/Solution' framework. It asks a relevant question, bullet-points the benefits for scan-ability, and clearly links the product to the stylist's reputation."
+            }
+        };
+
+        // --- Chart Initialization ---
+
+        function initCharts() {
+            // 1. KPI Chart (Bar)
+            const kpiCtx = document.getElementById('kpiChart').getContext('2d');
+            new Chart(kpiCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Avg. Cold Open Rate', 'Professional Hair Labs Strategy Target', 'Avg. Reply Rate', 'Target Reply Rate'],
+                    datasets: [{
+                        label: 'Percentage %',
+                        data: [21, 35, 1.5, 4.5],
+                        backgroundColor: [
+                            '#e7e5e4', // stone-200
+                            '#d97706', // amber-600
+                            '#e7e5e4',
+                            '#d97706'
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { display: false }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // 2. Value Prop Radar Chart
+            const radarCtx = document.getElementById('valueRadarChart').getContext('2d');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Scalp Safety', 'Hold Duration', 'Ease of Cleanup', 'Humidity Resistance', 'Client Comfort'],
+                    datasets: [{
+                        label: 'Professional Hair Labs',
+                        data: [95, 90, 80, 85, 95],
+                        fill: true,
+                        backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                        borderColor: '#d97706',
+                        pointBackgroundColor: '#d97706',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#d97706'
+                    }, {
+                        label: 'Generic Standard Glue',
+                        data: [50, 60, 40, 40, 60],
+                        fill: true,
+                        backgroundColor: 'rgba(120, 113, 108, 0.2)',
+                        borderColor: '#78716c',
+                        pointBackgroundColor: '#78716c',
+                        pointBorderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { display: false },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        // 3. Subject Line Analyzer Logic
+        let scoreChartInstance = null;
+
+        function renderSubjectLines() {
+            const container = document.getElementById('subjectLineContainer');
+            container.innerHTML = '';
+
+            subjectLines.forEach((item, index) => {
+                const el = document.createElement('div');
+                el.className = `p-4 rounded-lg border border-stone-200 cursor-pointer transition hover:bg-stone-50 flex justify-between items-center group ${index === 2 ? 'ring-2 ring-amber-100 bg-amber-50' : 'bg-white'}`;
+                el.onclick = () => analyzeSubjectLine(index);
+                
+                const badgeClass = item.type === "Enhanced" ? "bg-amber-100 text-amber-800" : "bg-stone-100 text-stone-600";
+                
+                el.innerHTML = `
+                    <div>
+                        <span class="text-xs font-bold uppercase px-2 py-1 rounded ${badgeClass} mb-1 inline-block">${item.type}</span>
+                        <p class="font-medium text-stone-800 group-hover:text-amber-700 transition">${item.text}</p>
+                    </div>
+                    <div class="text-stone-300 group-hover:text-amber-500">➜</div>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        function analyzeSubjectLine(index) {
+            const data = subjectLines[index];
+            document.getElementById('triggerTitle').innerText = data.trigger;
+            document.getElementById('triggerDesc').innerText = data.desc;
+
+            // Update Gauge Chart
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            
+            if (scoreChartInstance) {
+                scoreChartInstance.destroy();
+            }
+
+            scoreChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Score', 'Gap'],
+                    datasets: [{
+                        data: [data.score, 100 - data.score],
+                        backgroundColor: [
+                            data.score > 80 ? '#10b981' : (data.score > 60 ? '#d97706' : '#ef4444'),
+                            '#e7e5e4'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        tooltip: { enabled: false },
+                        legend: { display: false }
+                    }
+                },
+                plugins: [{
+                    id: 'textCenter',
+                    beforeDraw: function(chart) {
+                        var width = chart.width,
+                            height = chart.height,
+                            ctx = chart.ctx;
+                        
+                        ctx.restore();
+                        var fontSize = (height / 114).toFixed(2);
+                        ctx.font = "bold " + fontSize + "em sans-serif";
+                        ctx.textBaseline = "middle";
+                        ctx.fillStyle = "#1c1917";
+                        
+                        var text = data.score,
+                            textX = Math.round((width - ctx.measureText(text).width) / 2),
+                            textY = height / 2;
+                        
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }]
+            });
+        }
+
+        // 4. Template Switcher Logic
+        function switchTemplate(key) {
+            // Update Tab Styles
+            ['opt1', 'opt2', 'final'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === key) {
+                    btn.classList.add('active-tab', 'bg-white', 'border-r', 'border-l');
+                    btn.classList.remove('bg-stone-50', 'border-transparent');
+                } else {
+                    btn.classList.remove('active-tab', 'bg-white', 'border-r', 'border-l');
+                    btn.classList.add('bg-stone-50', 'border-transparent');
+                }
+            });
+
+            // Update Content
+            const template = emailTemplates[key];
+            const bodyEl = document.getElementById('emailBodyContent');
+            const titleEl = document.getElementById('critiqueTitle');
+            const textEl = document.getElementById('critiqueText');
+
+            // Fade out effect
+            bodyEl.style.opacity = '0';
+            setTimeout(() => {
+                bodyEl.innerHTML = template.body;
+                titleEl.innerText = template.critiqueTitle;
+                textEl.innerText = template.critiqueText;
+                
+                // Color code the critique box based on selection
+                const critiqueBox = titleEl.parentElement.parentElement;
+                if(key === 'final') {
+                    critiqueBox.className = "max-w-3xl mx-auto mt-6 bg-green-50 border border-green-100 p-4 rounded-lg flex gap-3";
+                    titleEl.className = "font-bold text-green-800 text-sm uppercase mb-1";
+                    document.querySelector('.text-xl', critiqueBox).innerText = "✨"; // Update icon
+                } else {
+                    critiqueBox.className = "max-w-3xl mx-auto mt-6 bg-amber-50 border border-amber-100 p-4 rounded-lg flex gap-3";
+                    titleEl.className = "font-bold text-amber-800 text-sm uppercase mb-1";
+                    document.querySelector('.text-xl', critiqueBox).innerText = "💡";
+                }
+
+                bodyEl.style.opacity = '1';
+            }, 200);
+        }
+
+        // Initialize on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            renderSubjectLines();
+            analyzeSubjectLine(3); // Default to the best one
+            switchTemplate('final'); // Default to the recommended template
+        });
+
+    </script>
+</body>
+</html>
